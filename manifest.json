@@ -1,0 +1,19 @@
+{
+  "name": "Minha Liberdade",
+  "short_name": "Minha Liberdade",
+  "description": "Controle financeiro pessoal e planejamento de liberdade financeira.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101b2d",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
