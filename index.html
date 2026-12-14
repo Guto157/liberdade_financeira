@@ -75,6 +75,6 @@ document.getElementById('recordInvestment').onclick=()=>txForm({type:'investment
 document.getElementById('exportData').onclick=exportBackup;document.getElementById('backupTop').onclick=exportBackup;document.getElementById('importTrigger').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v.transactions||!v.settings)throw Error();data={...defaults,...v,settings:{...defaults.settings,...v.settings}};save();alert('Backup restaurado.')}catch(err){alert('Arquivo de backup inválido.')}e.target.value=''};
 document.getElementById('clearData').onclick=()=>{if(confirm('Isso apagará todos os registros deste aparelho. Exporte um backup antes. Continuar?')){localStorage.removeItem(KEY);data=structuredClone(defaults);save()}};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await reg.update()}catch(error){console.warn('Não foi possível verificar atualização do app.',error)}});
 render();
 </script></body></html>
