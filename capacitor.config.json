@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.minhaliberdade.app",
+  "appName": "Minha Liberdade",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
