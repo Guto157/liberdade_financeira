@@ -4,7 +4,7 @@
   "private": true,
   "description": "Aplicativo financeiro pessoal Minha Liberdade",
   "scripts": {
-    "build": "mkdir -p www && cp index.html manifest.json icon.svg sw.js www/"
+    "build": "mkdir -p www && cp index.html manifest.json icon.svg sw.js www/ && node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",

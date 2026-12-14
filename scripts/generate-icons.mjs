@@ -1,0 +1,12 @@
+import sharp from 'sharp';
+import fs from 'node:fs/promises';
+const svg = await fs.readFile('icon.svg');
+await fs.mkdir('www', {recursive:true});
+await fs.mkdir('assets', {recursive:true});
+await sharp(svg).resize(192,192).png().toFile('www/icon-192.png');
+await sharp(svg).resize(512,512).png().toFile('www/icon-512.png');
+await sharp(svg).resize(1024,1024).png().toFile('assets/icon-only.png');
+await sharp(svg).resize(2732,2732).png().toFile('assets/splash.png');
+const foreground = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g transform="translate(64 64) scale(.75)" fill="#ffffff"><path d="M322 164c-17-15-39-23-68-23-57 0-96 29-96 74 0 43 30 61 92 74 47 10 62 19 62 40 0 23-22 38-57 38-31 0-57-11-81-34l-32 38c29 29 66 44 112 44 63 0 105-31 105-82 0-44-28-64-93-78-49-10-61-18-61-37 0-18 18-30 48-30 25 0 46 8 67 25z"/><path d="M245 111h24v290h-24z"/></g></svg>`;
+await sharp(Buffer.from(foreground)).resize(1024,1024).png().toFile('assets/icon-foreground.png');
+await sharp({create:{width:1024,height:1024,channels:4,background:'#0b1728'}}).png().toFile('assets/icon-background.png');

@@ -30,10 +30,7 @@ jobs:
       - name: Criar projeto Android
         run: npx cap add android
       - name: Gerar ícones Android com cifrão
-        run: |
-          mkdir -p assets
-          node --input-type=module -e "import sharp from 'sharp'; import fs from 'node:fs'; const svg=fs.readFileSync('icon.svg'); await sharp(svg).resize(1024,1024).png().toFile('assets/icon-only.png'); await sharp(svg).resize(2732,2732).png().toFile('assets/splash.png');"
-          npx capacitor-assets generate --android
+        run: npx capacitor-assets generate --android
       - name: Sincronizar aplicativo
         run: npx cap sync android
       - name: Compilar APK
